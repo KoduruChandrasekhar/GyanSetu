@@ -98,7 +98,7 @@ pre, .out { margin: 0; font: 15px/1.5 var(--mono); white-space: pre-wrap; overfl
 
 /* report */
 .score { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 20px 44px; align-items: center; }
-.big { font-size: 96px; line-height: .9; font-weight: 800; color: var(--pen); font-variant-numeric: tabular-nums; } .big small { font-size: 40px; color: var(--muted); font-weight: 600; }
+.big { font-size: 96px; line-height: .9; font-weight: 800; color: var(--pen); font-variant-numeric: tabular-nums; } .big.high { color: var(--good); } .big.mid { color: var(--warn); } .big small { font-size: 40px; color: var(--muted); font-weight: 600; }
 .bars { display: grid; grid-template-columns: max-content minmax(90px, 200px) max-content; gap: 8px 14px; align-items: center; }
 .track { height: 12px; border-radius: 4px; background: var(--rule); overflow: hidden; } .track i { display: block; height: 100%; background: var(--link); border-radius: 0 4px 4px 0; }
 .item { border-top: 1px solid var(--rule); padding-block: 26px; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
@@ -129,9 +129,9 @@ table.class { width: 100%; border-collapse: collapse; } .class th { text-align: 
   .kinds { grid-template-columns: minmax(0, 1fr); } .kinds > * { border: 0; padding: 2px 0; } .kinds > b { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 12px; }
 }
 @media (max-width: 560px) {
-  .top { gap: 4px; padding-inline: 12px; } .top nav { gap: 0; } .top nav a { padding: 10px 5px; font-size: 15px; }
+  .top { gap: 2px; padding-inline: 10px; } .top nav { gap: 0; } .top nav a { padding: 10px 4px; font-size: 14.5px; }
   .brand { font-size: 18px; gap: 5px; } .brand svg { width: 18px; } .offline .brand::after { font-size: 11px; padding: 1px 5px; }
-  .top select { width: 62px; padding: 8px 4px; font-size: 14px; }
+  .top select { width: 76px; padding: 8px 2px; font-size: 14px; }
   .item, .split, .score { grid-template-columns: minmax(0, 1fr); } .split { gap: 6px; } .big { font-size: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

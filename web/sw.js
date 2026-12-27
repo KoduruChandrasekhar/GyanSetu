@@ -1,6 +1,6 @@
 // Lab mode: after one visit, practice and challenges work without internet.
 const PYTHON = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
-const APP = 'pakka-app-1', LIBS = 'pakka-libs-314.0.8';
+const APP = 'truegrasp-app-1', LIBS = 'truegrasp-libs-314.0.8';
 const SHELL = ['/', '/css/app.css', '/engine.py', '/icon.svg', '/manifest.webmanifest', '/js/main.js', '/js/core.js', '/js/i18n.js', '/js/viva.js', '/js/pages.js', '/js/school.js', '/js/worker.js'];
 const RUNTIME = ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json'].map((f) => PYTHON + f);
 

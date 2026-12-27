@@ -1,0 +1,13 @@
+# Render blueprint. The free plan has no lasting disk: classes are lost when the service restarts,
+# which is fine for a demo but not for a real class. For that, use a paid plan and uncomment the disk.
+services:
+  - type: web
+    name: truegrasp
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    autoDeploy: false
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1

@@ -29,14 +29,14 @@ export function home(root) {
   const verdict = h('p', { class: 'verdict', 'aria-live': 'polite' }, 'Click the line you think we changed.');
   const code = sheet(broken, { label: 'A binary search with one changed line', onpick: (line, li) => {
     code.querySelectorAll('.wrong').forEach((n) => n.classList.remove('wrong'));
-    if (line === 4) { li.classList.add('right'); show(verdict, 'Pakka! It was low <= high. With one item left, this loop now never looks at it.'); }
+    if (line === 4) { li.classList.add('right'); show(verdict, 'Found it! It was low <= high. With one item left, this loop now never looks at it.'); }
     else { li.classList.add('wrong'); show(verdict, `Line ${line} is original. Follow a list with a single item and look again.`); }
   } });
   show(root,
     band('field', h('div', { class: 'hero' },
       h('div', { class: 'stack' },
         h('h1', {}, 'Your code works. Can you explain it?'),
-        h('p', { class: 'lead muted' }, 'AI can write any lab program. PakkaCode gives every student a five-minute viva on the exact code they submitted, and checks each answer by running that code.'),
+        h('p', { class: 'lead muted' }, 'AI can write any lab program. TrueGrasp gives every student a five-minute viva on the exact code they submitted, and checks each answer by running that code.'),
         h('div', { class: 'row' }, h('a', { class: 'btn light', href: '#/practice' }, 'Try it on your code'), h('a', { class: 'btn ghost', href: '#/teach' }, 'I teach a lab'))),
       h('figure', {},
         h('figcaption', { style: 'font-weight:600;margin-bottom:14px' }, 'We broke one line. binary_search([4], 4) should return 0, but this returns -1.'),
@@ -118,7 +118,7 @@ async function play(root, { source, checks }) {
       localStorage.setItem('name', who.value.trim());
       const link = `${location.origin}/#/c/${await pack({ s: source, c: checks, k: seed, n: who.value.trim(), r: mine.right, x: mine.seconds })}`;
       show(out, copyRow('link', t('c_ready'), link));
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: 'PakkaCode', text: t('c_beat', mine), url: link }).catch(() => {});
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: 'TrueGrasp', text: t('c_beat', mine), url: link }).catch(() => {});
     };
     show(share, h('label', { for: 'who' }, h('span', {}, t('c_who')), who), h('button', { class: 'btn', onclick: make }, t('c_make')), out);
     who.focus();

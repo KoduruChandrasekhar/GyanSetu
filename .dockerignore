@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!engine
+!server
+!web
+**/__pycache__

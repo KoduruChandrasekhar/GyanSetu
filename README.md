@@ -1,8 +1,8 @@
-# PakkaCode
+# TrueGrasp
 
 **Your code works. Can you explain it?**
 
-AI can write any lab program, so a correct submission no longer shows that a student understands it. A teacher with 60 students has no time for 60 vivas. PakkaCode gives each student a short viva on the exact Python function they submitted, and shows the teacher whose code works but is not understood yet.
+AI can write any lab program, so a correct submission no longer shows that a student understands it. A teacher with 60 students has no time for 60 vivas. TrueGrasp gives each student a short viva on the exact Python function they submitted, and shows the teacher whose code works but is not understood yet.
 
 It is not an AI detector. It never asks who wrote the code, only whether the student understands it.
 
@@ -10,7 +10,7 @@ It is not an AI detector. It never asks who wrote the code, only whether the stu
 
 1. The teacher sets a problem with a few tests and shares a link.
 2. The student submits a function. Once the viva starts, the code is locked.
-3. PakkaCode asks about seven questions made from that code.
+3. TrueGrasp asks about seven questions made from that code.
 4. The teacher sees tests passed next to understanding, and what to ask each student in person.
 
 | Question | Example | How the answer is known |
@@ -54,7 +54,7 @@ After `ant auth login`, also set `ANTHROPIC_PROFILE` to your profile name (usual
 | Variable | Default | Purpose |
 |---|---|---|
 | `DATA_DIR` | `data` | Where the SQLite database is kept |
-| `PAKKACODE_MODEL` | `claude-opus-5-6` | Model used for feedback |
+| `TRUEGRASP_MODEL` | `claude-opus-5-6` | Model used for feedback |
 | `AI_DAILY_LIMIT` | `300` | AI reviews per day, in total |
 | `AI_VISITOR_LIMIT` | `20` | AI reviews per day, per visitor |
 

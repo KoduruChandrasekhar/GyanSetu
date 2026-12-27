@@ -1,4 +1,4 @@
-"""PakkaCode web server: stores assignments and attempts, serves the web app.
+"""TrueGrasp web server: stores assignments and attempts, serves the web app.
 
 It never executes student code and never trusts a score sent by a browser. It issues the
 random seed after the code is locked, keeps answers write-once, and hands the raw attempt
@@ -23,13 +23,13 @@ sys.path[:0] = [str(ROOT / "engine"), str(ROOT / "server")]
 import examiner            # noqa: E402
 import sample_class        # noqa: E402
 import store               # noqa: E402
-import pakka_engine     # noqa: E402
+import grasp_engine     # noqa: E402
 
 AI_PER_DAY = int(os.environ.get("AI_DAILY_LIMIT", "300"))
 AI_PER_VISITOR = int(os.environ.get("AI_VISITOR_LIMIT", "20"))
 MAX_TURNS = 2
 
-app = FastAPI(title="PakkaCode", version=pakka_engine.ENGINE_VERSION)
+app = FastAPI(title="TrueGrasp", version=grasp_engine.ENGINE_VERSION)
 store.init()
 
 
@@ -45,7 +45,7 @@ class NewAttempt(BaseModel):
     code: str = Field(max_length=12)
     name: str = Field(min_length=1, max_length=80)
     roll: str = Field(min_length=1, max_length=40)
-    source: str = Field(min_length=1, max_length=pakka_engine.MAX_SOURCE_CHARS)
+    source: str = Field(min_length=1, max_length=grasp_engine.MAX_SOURCE_CHARS)
 
 
 class Answer(BaseModel):
@@ -70,7 +70,7 @@ class Explanation(BaseModel):
 
 
 class PracticeExplanation(Explanation):
-    source: str = Field(min_length=1, max_length=pakka_engine.MAX_SOURCE_CHARS)
+    source: str = Field(min_length=1, max_length=grasp_engine.MAX_SOURCE_CHARS)
     earlier: list[dict] = Field(default_factory=list, max_length=1)
 
 
@@ -123,8 +123,8 @@ def config():
 @app.post("/api/assignments", status_code=201)
 def create_assignment(body: NewAssignment, request: Request):
     try:
-        pakka_engine.parse_checks(body.checks)      # parses literals only, runs nothing
-    except pakka_engine.VivaError as exc:
+        grasp_engine.parse_checks(body.checks)      # parses literals only, runs nothing
+    except grasp_engine.VivaError as exc:
         raise HTTPException(422, {"error": exc.code, "params": exc.params})
     with store.db() as con:
         if not store.spend(con, visitor(request), "create", 100):

@@ -18,8 +18,8 @@ try:
 except ImportError:                       # the app runs without the SDK installed
     anthropic = None
 
-MODEL = os.environ.get("PAKKACODE_MODEL", "claude-opus-5-6")
-log = logging.getLogger("pakkacode.examiner")
+MODEL = os.environ.get("TRUEGRASP_MODEL", "claude-opus-5-6")
+log = logging.getLogger("truegrasp.examiner")
 
 SYSTEM = """You are a kind, precise viva examiner for first- and second-year programming students in India.
 A student wrote a Python function. One line was deleted from it and the program was really run, so the facts you are given are true.

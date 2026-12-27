@@ -10,7 +10,7 @@ import random
 import time
 
 import store
-import pakka_engine as engine
+import grasp_engine as engine
 
 TITLE = "Lab 4: Binary search"
 DESCRIPTION = ("Write binary_search(arr, target). arr is sorted in ascending order. "

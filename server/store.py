@@ -9,7 +9,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-ENGINE = (Path(__file__).resolve().parent.parent / "engine" / "pakka_engine.py").read_bytes()
+ENGINE = (Path(__file__).resolve().parent.parent / "engine" / "grasp_engine.py").read_bytes()
 ENGINE_ID = hashlib.sha256(ENGINE).hexdigest()[:12]     # the same seed only gives the same viva on the same engine
 DATA_DIR = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parent.parent / "data"))
 ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"     # no look-alikes: 0/O, 1/I/L
@@ -49,7 +49,7 @@ def new_code():
 @contextmanager
 def db():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DATA_DIR / "pakkacode.db", timeout=10)
+    con = sqlite3.connect(DATA_DIR / "truegrasp.db", timeout=10)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     try:

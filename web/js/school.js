@@ -148,7 +148,7 @@ async function remark(task, attempt, run = python) {
   cache.set(attempt.id, result);
   return result;
 }
-const reason = (attempt, e) => (e.code === 'old_engine' ? `taken before PakkaCode was updated, so it cannot be marked again. The student's browser reported ${attempt.claimed}%` : errorText(e));
+const reason = (attempt, e) => (e.code === 'old_engine' ? `taken before TrueGrasp was updated, so it cannot be marked again. The student's browser reported ${attempt.claimed}%` : errorText(e));
 const RETEACH = {
   predict: 'Run small examples by hand on the board before anyone types code.',
   trace: 'Draw a table with one row for each pass of the loop and one column for each variable.',
@@ -189,7 +189,7 @@ export async function results(root, code, key, attemptId) {
   for (const m of good) for (const [k, s] of Object.entries(m.report.skills)) { const all = (skills[k] ??= { right: 0, total: 0 }); all.right += s.right; all.total += s.total; }
   const order = ['debug', 'predict', 'trace', 'modify', 'design'].filter((k) => skills[k]);
   const weakest = order.reduce((w, k) => (skills[k].right / skills[k].total < skills[w].right / skills[w].total ? k : w), order[0]);
-  const names = { high: 'Pakka', mid: 'Almost pakka', low: 'Not pakka yet' };
+  const names = { high: 'Solid grasp', mid: 'Partial grasp', low: 'Not there yet' };
   const longest = Math.max(working.length, good.length - working.length);      // same scale for both bars
   const strip = (label, group) => [h('b', {}, label), group.length ? h('div', { class: 'bar', style: `width:${100 * group.length / longest}%` }, ['high', 'mid', 'low'].map((l) => { const n = group.filter((m) => m.level === l).length; return n > 0 && h('i', { class: 'i-' + l, style: `flex:${n}`, title: `${names[l]}: ${n}` }, String(n)); })) : h('span', { class: 'muted' }, 'None')];
 

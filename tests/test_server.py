@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-import pakka_engine as engine
+import grasp_engine as engine
 from programs import PROGRAMS
 
 SOURCE, CHECKS = PROGRAMS["binary_search"]
@@ -133,6 +133,6 @@ def test_examiner_prompt_has_facts_and_treats_student_text_as_data(client):
 
 def test_engine_config_and_private_files(client):
     root = Path(__file__).parent.parent
-    assert client.get("/engine.py").content == (root / "engine/pakka_engine.py").read_bytes()
+    assert client.get("/engine.py").content == (root / "engine/grasp_engine.py").read_bytes()
     assert client.get("/api/config").json() == {"ai": False, "engine": sys.modules["store"].ENGINE_ID}
     assert client.get("/../server/app.py").status_code == 404

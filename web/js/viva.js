@@ -146,7 +146,7 @@ export function reportView(report, { turns = [], answers = {}, practice = false,
   const level = band(report.score);
   return h('div', { class: 'stack-l' },
     h('div', { class: 'score' },
-      h('p', { class: 'big' }, String(report.right), h('small', {}, ' / ' + report.total)),
+      h('p', { class: 'big ' + band(report.score) }, String(report.right), h('small', {}, ' / ' + report.total)),
       h('div', { class: 'stack-s' }, h('h2', { class: level }, t('band_' + level)), !staff && h('p', {}, t('say_' + level)), h('p', { class: 'muted' }, t('band_note'))),
       h('div', { class: 'bars' }, Object.entries(report.skills).map(([k, s]) => [
         h('span', {}, t(k)), h('span', { class: 'track' }, h('i', { style: `width:${100 * s.right / s.total}%` })), h('span', { class: 'cell' }, `${s.right}/${s.total}`)]))),

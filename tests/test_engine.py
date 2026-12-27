@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-import pakka_engine as engine
+import grasp_engine as engine
 from programs import PROGRAMS
 
 SEEDS = range(8)

@@ -7,9 +7,9 @@ const ready = (async () => {
     loadPyodide({ indexURL: CDN, env: { PYTHONHASHSEED: '0', HOME: '/home/pyodide' } }),
     fetch('/engine.py').then((r) => { if (!r.ok) throw new Error('engine'); return r.text(); }),
   ]);
-  py.FS.writeFile('/home/pyodide/pakka_engine.py', engine);
-  py.runPython('import sys; sys.path.insert(0, "/home/pyodide"); import pakka_engine');
-  const call = py.globals.get('pakka_engine').call;
+  py.FS.writeFile('/home/pyodide/grasp_engine.py', engine);
+  py.runPython('import sys; sys.path.insert(0, "/home/pyodide"); import grasp_engine');
+  const call = py.globals.get('grasp_engine').call;
   // The engine already refuses unsafe imports. This is the second lock: once Python is
   // loaded, nothing in this worker can reach the network or stored data any more.
   for (const name of ['fetch', 'XMLHttpRequest', 'WebSocket', 'WebTransport', 'EventSource', 'indexedDB', 'caches', 'BroadcastChannel', 'Worker']) {

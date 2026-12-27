@@ -1,4 +1,4 @@
-"""PakkaCode question engine.
+"""TrueGrasp question engine.
 
 Turns a student's own Python function into a short viva. Every scored question has
 an answer that was obtained by *executing* the code (or a deliberately broken copy of
